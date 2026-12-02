@@ -2,6 +2,7 @@ package es.ual.inso.actividad3;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -397,11 +398,14 @@ public class ModeloSecuencia {
 
     /**
      * Indica si hay algún fragmento con el operador hijo anidado directamente en
-     * uno con el operador padre.
+     * uno con el operador padre. Se pueden indicar varios operadores separados
+     * por "|" (p. ej. "alt|opt").
      */
     public boolean hayAnidamiento(String padre, String hijo) {
+      List<String> padres = Arrays.asList(padre.split("\\|"));
+      List<String> hijos = Arrays.asList(hijo.split("\\|"));
       for (Fragmento f : fragmentos) {
-        if (f.operador.equals(hijo) && f.padre != null && f.padre.operador.equals(padre)) {
+        if (hijos.contains(f.operador) && f.padre != null && padres.contains(f.padre.operador)) {
           return true;
         }
       }

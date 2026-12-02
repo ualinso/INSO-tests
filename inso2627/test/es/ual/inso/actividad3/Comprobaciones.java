@@ -49,11 +49,35 @@ public class Comprobaciones {
         d.numeroDeFragmentos("opt"));
   }
 
+  /**
+   * Comprueba el número de fragmentos cuando las condiciones pueden modelarse
+   * tanto con alt como con opt: se exige el número de loop, el total de alt y
+   * opt, y un mínimo de alt (los que tienen varias ramas).
+   */
+  public static void fragmentosCondicionales(Diagrama d, String nombre, int nloop, int ncondicionales, int minalt) {
+    existe(d, nombre);
+    int nalt = d.numeroDeFragmentos("alt");
+    int nopt = d.numeroDeFragmentos("opt");
+    System.out.println("Fragmentos en '" + nombre + "': loop=" + d.numeroDeFragmentos("loop") + ", alt=" + nalt
+        + ", opt=" + nopt);
+    assertEquals("El número recomendado de fragmentos loop en '" + nombre + "' es " + nloop, nloop,
+        d.numeroDeFragmentos("loop"));
+    assertEquals("El número recomendado de fragmentos condicionales (alt u opt) en '" + nombre + "' es "
+        + ncondicionales, ncondicionales, nalt + nopt);
+    assertTrue("En '" + nombre + "' debe haber al menos " + minalt + " fragmento(s) alt (para las condiciones con"
+        + " varias ramas).", nalt >= minalt);
+  }
+
   public static void anidamiento(Diagrama d, String nombre, String padre, String hijo) {
     existe(d, nombre);
     String otro = padre.equals(hijo) ? "otro" : "un";
-    assertTrue("En '" + nombre + "' debe haber un fragmento " + hijo + " dentro de " + otro + " " + padre + "."
-        + pista(d), d.hayAnidamiento(padre, hijo));
+    assertTrue("En '" + nombre + "' debe haber un fragmento " + operadores(hijo) + " dentro de " + otro + " "
+        + operadores(padre) + "." + pista(d), d.hayAnidamiento(padre, hijo));
+  }
+
+  /** "alt|opt" -> "alt u opt" */
+  private static String operadores(String ops) {
+    return ops.replace("|", " u ");
   }
 
   public static void fragmentosBienAnidados(Diagrama d, String nombre) {

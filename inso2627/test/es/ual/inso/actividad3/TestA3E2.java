@@ -20,9 +20,10 @@ public class TestA3E2 {
   private String[] d1Clases = { "AnalizadorMercado", "Accion", "Noticia" };
   private String[] d1Operaciones = { "detectarTendencias", "getTotalAcciones", "detectarTendencia", "getTotalNoticias",
       "getSentimiento", "setTendencia" };
+  // Las condiciones de una sola rama se aceptan tanto con alt como con opt
   private int d1nloop = 2;
-  private int d1nalt = 3;
-  private int d1nopt = 0;
+  private int d1ncondicionales = 4;
+  private int d1minalt = 1;
   private String[] d1ClasesLoop = { "AnalizadorMercado", "Accion", "Noticia" };
 
   private static String modelName = "A3E2.uml";
@@ -82,14 +83,14 @@ public class TestA3E2 {
 
   @Test
   public void testFragmentosDiagrama1() {
-    fragmentos(d1, d1Nombres[0], d1nloop, d1nalt, d1nopt);
+    fragmentosCondicionales(d1, d1Nombres[0], d1nloop, d1ncondicionales, d1minalt);
   }
 
   @Test
   public void testAnidamientoDiagrama1() {
     anidamiento(d1, d1Nombres[0], "loop", "loop");
-    anidamiento(d1, d1Nombres[0], "loop", "alt");
-    anidamiento(d1, d1Nombres[0], "alt", "alt");
+    anidamiento(d1, d1Nombres[0], "loop", "alt|opt");
+    anidamiento(d1, d1Nombres[0], "alt|opt", "alt");
   }
 
   @Test
